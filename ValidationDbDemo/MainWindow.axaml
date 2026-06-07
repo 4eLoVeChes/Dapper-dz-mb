@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:vm="clr-namespace:ValidationDbDemo.ViewModels"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        x:CompileBindings="False"
+        mc:Ignorable="d" d:DesignWidth="850" d:DesignHeight="620"
+        Width="850" Height ="620"
+        x:Class="ValidationDbDemo.MainWindow"
+        Title="ValidationDbDemo">
+        <Window.DataContext>
+            <vm:ViewModel/>
+        </Window.DataContext>
+
+        <StackPanel Margin="15" Spacing="10">
+           
+			<StackPanel Margin="15" Spacing="10">
+				<TextBlock Text="3 палки Адидас"
+            FontSize="22"
+            FontWeight="Bold"/>
+			<TextBox Text="{Binding FullName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+            Watermark="ФИО"/>
+
+			<TextBox Text ="{Binding Email, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+		   Watermark="Почта"/>
+
+			<TextBox Text ="{Binding Age, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+		   Watermark="Возраст"/>
+			</StackPanel>
+
+            <WrapPanel>
+                
+                 <Button Content="очистить поля"
+                Command="{Binding ClearInputCommand}"/>            
+            </WrapPanel>
+			<WrapPanel>
+				<Button Content="Список Клиентов"
+                Command="{Binding LoadProductsCommand}"
+                Margin="0,0,10,0"/>
+				<Button Content="Добавить Клиента"
+                Command="{Binding AddCustomerCommand}"
+                Margin="0,0,10,0"/>		
+			</WrapPanel>
+            <TextBlock Text ="{Binding Info}"
+                FontWeight="SemiBold"/>
+
+            <DataGrid ItemsSource="{Binding Products}"
+                      SelectedItem="{Binding SelectedProduct}"
+                      AutoGenerateColumns="True"
+                      IsReadOnly="True"
+                      Height="310"/>
+			<DataGrid Grid.Row="3"
+					  SelectedItem="{Binding Customers}"
+					  AutoGenerateColumns="True"
+					  IsReadOnly="True"
+			          Height="310"/>
+        </StackPanel>
+    
+</Window>
